@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant UI as CreatePost.jsx (Browser)
+  participant API as Express /posts
+  participant MUL as Multer
+  participant CTR as createPost()
+  participant DB as MongoDB (Mongoose)
+
+  UI->>API: POST /posts (multipart/form-data + Bearer token)
+  API->>API: authMiddleware verifies JWT (req.userId)
+  API->>MUL: upload.single('image') parses form & saves file
+  MUL->>API: attaches req.file metadata
+  API->>CTR: calls createPost(req, res)
+  CTR->>CTR: validate title/content, build full imageUrl
+  CTR->>DB: Post.create({ userId, title, content, imageUrl })
+  DB-->>CTR: inserted post
+  CTR-->>UI: 201 { message, post }

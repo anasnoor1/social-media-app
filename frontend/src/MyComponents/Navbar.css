@@ -1,0 +1,252 @@
+/* Navbar.css */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #1877f2;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.navbar__icon {
+  font-size: 2rem;
+}
+
+.navbar__title {
+  color: #1877f2;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Navigation Links */
+.navbar__link {
+  background: none;
+  border: none;
+  color: #374151;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar__link:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn--light {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn--light:hover {
+  background: #e5e7eb;
+}
+
+.btn--primary {
+  background: #1877f2;
+  color: white;
+}
+
+.btn--primary:hover {
+  background: #166fe5;
+}
+
+/* Notification Component Wrapper */
+.navbar__notification {
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+/* Profile Section */
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.profile__btn:hover {
+  background: #f3f4f6;
+}
+
+.navbar-profile {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.navbar-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+}
+
+.navbar-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1877f2;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid #e5e7eb;
+}
+
+.profile__name {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  min-width: 150px;
+  z-index: 1001;
+  animation: dropdownSlide 0.2s ease-out;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown__item {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: #374151;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dropdown__item:last-child {
+  border-bottom: none;
+}
+
+.dropdown__item:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar__inner {
+    padding: 0 0.5rem;
+  }
+
+  .navbar__actions {
+    gap: 0.5rem;
+  }
+
+  .navbar__link {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .profile__name {
+    display: none;
+  }
+
+  .navbar__brand {
+    font-size: 1.25rem;
+  }
+
+  .navbar__icon {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar__link {
+    display: none;
+  }
+
+  .navbar__notification {
+    margin-right: 0;
+  }
+}
+
+/* Ensure notification dropdown appears above other content */
+.notification-container {
+  position: relative;
+  z-index: 1002;
+}
+
+.notification-dropdown {
+  z-index: 1003;
+}

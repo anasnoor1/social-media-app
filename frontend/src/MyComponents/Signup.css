@@ -1,0 +1,265 @@
+/* ===== Reset & box sizing ===== */
+* {
+    box-sizing: border-box;
+}
+
+/* Better visibility for date picker icon on dark backgrounds */
+input[type="date"] {
+    padding-right: 36px; /* room for calendar icon */
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.9); /* make icon light */
+    cursor: pointer;
+}
+
+/* Firefox: uses color-scheme; ensure text stays readable */
+@supports (color-scheme: light dark) {
+    input[type="date"] {
+        color-scheme: dark; /* align native picker with dark input */
+    }
+}
+
+/* ===== Global Styles ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff; /* plain white background below navbar */
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+.card {
+    width: 100%;
+    max-width: 640px;      
+    margin: 0 auto; /* centered by page layout */
+    padding: 32px 28px;     
+    background: #111827; /* dark slate */
+    border-radius: 14px;
+    box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;             
+    align-items: stretch;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Two-column compact rows; stack on small screens */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 640px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card h2 {
+    text-align: center;
+    margin: 0 0 20px 0;
+    color: #f3f4f6;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* ===== Input Fields (aligned) ===== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    height: 46px;             /* consistent height */
+    padding: 10px 14px;
+    margin: 0;                /* spacing handled by form gap */
+    border: 1px solid #374151; /* slate-700 */
+    border-radius: 10px;
+    font-size: 15px;
+    background: #1f2937; /* slate-800 */
+    color: #e5e7eb; /* text-gray-200 */
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.12s, background-color 0.18s;
+    appearance: none;
+}
+
+input::placeholder {
+    color: #9ca3af; /* gray-400 */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #60a5fa; /* sky-400 */
+    outline: none;
+    box-shadow: 0 6px 18px rgba(96, 165, 250, 0.2);
+    background: #111827; /* match card when focused */
+    transform: translateY(-1px);
+}
+
+/* ===== Error Messages (aligned under input) ===== */
+.error {
+    color: #e63946;
+    font-size: 13px;
+    margin: 6px 0 0 2px;     /* sits right under the related input */
+    line-height: 1.2;
+}
+
+/* ===== Checkbox (Show Password) aligned with inputs ===== */
+/* Targets labels that contain a checkbox input and aligns them horizontally */
+.card label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #d1d5db; /* gray-300 */
+    cursor: pointer;
+}
+
+/* make checkbox visually aligned with text baseline */
+.card input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    transform: translateY(0.5px);
+}
+
+/* keep the checkbox area visually separated from inputs */
+.form-checkbox-row {
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+/* ===== Buttons & action area ===== */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+button[type="submit"],
+#signinButton {
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* main CTA */
+button[type="submit"] {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb); /* align with navbar scheme */
+    color: #fff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(118, 75, 162, 0.18);
+}
+
+/* secondary Sign-in */
+#signinButton {
+    background: #38bdf8; /* sky-400 */
+    color: #fff;
+}
+
+#signinButton:hover {
+    background: #3b8fe2;
+}
+
+/* ensure buttons expand same width as inputs */
+button[type="submit"],
+#signinButton {
+    width: 100%;
+}
+
+/* ===== Table Styling (kept aligned) ===== */
+.table-wrapper {
+    margin: 40px auto;
+    max-width: 850px;
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    overflow: hidden;
+}
+
+thead {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f1f3f6;
+    font-size: 15px;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+/* ===== Action Buttons in rows ===== */
+button.row-action {
+    padding: 8px 12px;
+    margin-right: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+button.row-action.edit {
+    background: #ffc107;
+    color: #222;
+}
+
+button.row-action.delete {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive tweaks ===== */
+/* @media (max-width: 480px) {
+    form {
+        padding: 22px;
+        margin: 30px 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"] {
+        height: 44px;
+    }
+} */

@@ -1,0 +1,30 @@
+.home-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+.home-greeting {
+  margin: 0 0 12px 0;
+  color: #111827;
+}
+.home-cta {
+  color: #111827;
+}
+
+.home-cta a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.home-cta a:hover {
+  text-decoration: underline;
+}
+
+.feed {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.feed-error { color: #b91c1c; }
